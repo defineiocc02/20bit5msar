@@ -1,8 +1,10 @@
-# <img src="https://raw.githubusercontent.com/defineiocc02/defineiocc02/main/assets/river.svg" alt="" width="34" height="34"> SAR20-5  两级 SAR ADC 行为模型
+# <img src="https://raw.githubusercontent.com/defineiocc02/defineiocc02/main/assets/river.svg" alt="" width="34" height="34"> SAR20-5 · A Two-Stage SAR ADC in Simulink
+
+Explore the timing and error budget of a single-front-end, 20-bit SAR converter at 5 MS/s. The published baseline covers one 256-sample behavioral run. The model has yet to reproduce the reference paper’s results.
+
+[Model map](analysis/model_map/README.md)　·　[MATLAB entry](SAR20.m)　·　[Error budget](design/budget/ERROR_BUDGET_REV03.md)　·　[Analysis](docs/ENGINEERING_ANALYSIS.md)　·　[Plan](docs/PROJECT_PLAN.md)　·　[English guide](README_EN.md)
 
 用 MATLAB 和 Simulink 跟踪单物理前端在 5 MS/s 下的一次转换。先看信号经过第一级、残差放大器和连续时间第二级的时序，再对照 20 位输出码。
-
-[模型地图](analysis/model_map/README.md)　·　[入口脚本](SAR20.m)　·　[误差预算](design/budget/ERROR_BUDGET_REV03.md)　·　[设计分析](docs/ENGINEERING_ANALYSIS.md)　·　[下一步](docs/PROJECT_PLAN.md)　·　[English](README_EN.md)
 
 **公开基线**　MATLAB R2024a Update 6，模型 `91973cf7…`，正常模式 256 点记录。该次行为仿真得到 SNDR 99.133 dB、ENOB 16.17 bit。结果只适用于这一组条件，尚未完成成电 CICC 2026 论文复现。
 
