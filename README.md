@@ -1,33 +1,12 @@
-<div align="center">
+# <img src="https://raw.githubusercontent.com/defineiocc02/defineiocc02/main/assets/river.svg" alt="" width="34" height="34"> SAR20-5  两级 SAR ADC 行为模型
 
-# SAR20-5 · 20-bit 5 MS/s 两级 SAR ADC 行为级模型
+用 MATLAB 和 Simulink 跟踪单物理前端在 5 MS/s 下的一次转换。先看信号经过第一级、残差放大器和连续时间第二级的时序，再对照 20 位输出码。
 
-**Simulink 行为级工程 · 成电 CICC 2026 架构底座 · 5 MS/s 单物理前端正常工作点**
+[模型地图](analysis/model_map/README.md)　·　[入口脚本](SAR20.m)　·　[误差预算](design/budget/ERROR_BUDGET_REV03.md)　·　[设计分析](docs/ENGINEERING_ANALYSIS.md)　·　[下一步](docs/PROJECT_PLAN.md)　·　[English](README_EN.md)
 
-[![MATLAB](https://img.shields.io/badge/MATLAB-R2024a%20Update%206-orange)](https://www.mathworks.com/products/matlab.html)
-[![Simulink](https://img.shields.io/badge/Simulink-behavioral-blue)](https://www.mathworks.com/products/simulink.html)
-[![Rate](https://img.shields.io/badge/5%20MS%2Fs-Fs-brightgreen)](#2-当前状态与证据边界)
-[![SNDR](https://img.shields.io/badge/SNDR-99.133%20dB%20%40%20N256-blueviolet)](#22-唯一已晋升的结果n256)
-[![ENOB](https://img.shields.io/badge/ENOB-16.17%20bit-informational)](#22-唯一已晋升的结果n256)
-[![Status](https://img.shields.io/badge/status-normal%20baseline%20released%20%2F%20expansion%20paused-yellow)](#2-当前状态与证据边界)
-[![Docs](https://img.shields.io/badge/docs-中文-success)](README.md)
-[![English](https://img.shields.io/badge/docs-English-lightgrey)](README_EN.md)
-[![Plan](https://img.shields.io/badge/计划-PROJECT_PLAN-important)](docs/PROJECT_PLAN.md)
-[![Design](https://img.shields.io/badge/设计约束-Error%20Budget-critical)](design/budget/ERROR_BUDGET_REV03.md)
-[![Model Map](https://img.shields.io/badge/看不懂模型-交互结构图-blueviolet)](analysis/model_map/sar20_model_map.html)
-[![Guidance](https://img.shields.io/badge/详细分析与指导意见-critical)](docs/ENGINEERING_GUIDANCE.md)
+**公开基线**　MATLAB R2024a Update 6，模型 `91973cf7…`，正常模式 256 点记录。该次行为仿真得到 SNDR 99.133 dB、ENOB 16.17 bit。结果只适用于这一组条件，尚未完成成电 CICC 2026 论文复现。
 
-</div>
-
-> 📌 **先读这一句**：这是一个**行为级模型工程**，不是论文复现报告，不是电路网表，更不是流片／签核结果。
-> 当前唯一已晋升的成果，是模型 `91973cf7…` 上的**一次 N256 正常运行**（SNDR 99.133 dB / ENOB 16.17 bit）；
-> 成电 CICC 2026 **尚未复现**，且工程内此前没有定义「复现」的验收判据。
->
-> 本页是**工程说明书**：从目标口径、架构时序、参数假设、非理想覆盖，到运行、调试、证据链、已知缺口和后续计划，逐节给出可核对的事实与文件位置。
-> 结论性诊断见 [全面分析](docs/ENGINEERING_ANALYSIS.md)，可执行的后续步骤见 [项目计划](docs/PROJECT_PLAN.md)。
-> 仓库于 **2026-11-05** 首次推送，完整保留源码、模型、历史证据、设计草案与文献。
-
----
+仓库于 2026-11-05 首次推送。归档保留了源码、模型、历史证据与设计草案。进一步分析请看 [工程指导](docs/ENGINEERING_GUIDANCE.md)。
 
 ## 0. 30 秒判断
 
@@ -36,10 +15,10 @@
 | **是什么** | 一个以 `SAR20.m` 为唯一入口、以 `current/models/SarAdc.slx` 为唯一生产模型的 MATLAB/Simulink **行为级**工程；用事件驱动的 double 电压/电荷计算模拟两级 SAR + RA + CT 二级 + tracking averaging 的码流 |
 | **不是什么** | 不是晶体管级电路、不含 PDK、不产生功耗/面积、不做 DNL/INL、不做 PVT、不是论文结果的验证 |
 | **跑得通吗** | 通。`apply → check → run → sample` 公开链路有真实运行回执；2026-11-04 在 Windows MATLAB R2024a Update 6 上完成正常 N256 发布 |
-| **卡在哪** | **不是跑不通，是判不了收益**：当前 99.133 dB 是所有已开启非理想项联合一次运行的结果，无法分离任一单源贡献；于是改动无法验收，只能不断封存新候选，生产模型零净变化 |
+| **卡在哪** | **单项收益尚未分离**。当前 99.133 dB 是所有已开启非理想项联合一次运行的结果，无法分离任一单源贡献；于是改动无法验收，只能不断封存新候选，生产模型零净变化 |
 | **当前阶段** | 2026-11-05 用户已明确**暂停**扩展目标（可视化/调试 UI），全部候选封存；生产 SLX 仍是 `91973cf7…`，未部署任何调试候选 |
 
-### 能声称 / 不能声称
+### 模型能支持哪些结论
 
 | ✅ 能声称 | ❌ 不能声称 |
 |---|---|
@@ -582,6 +561,6 @@ $PY sar20_probe.py html                 # 重新生成离线调试面板
 
 <div align="center">
 
-<sub>最后整理：2026-11-05 · 生产模型 `91973cf7…` · 当前阶段：normal 基线已发布，扩展目标暂停 · 本页与 [PROJECT_PLAN.md](docs/PROJECT_PLAN.md) 为当前口径</sub>
+<sub>工程记录日期：2026-11-05 · 生产模型 `91973cf7…` · 当前阶段：normal 基线已发布，扩展目标暂停 · 本页与 [PROJECT_PLAN.md](docs/PROJECT_PLAN.md) 为当前口径</sub>
 
 </div>
